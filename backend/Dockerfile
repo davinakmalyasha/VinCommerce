@@ -12,7 +12,7 @@ COPY backend/ ./
 ARG GIT_SHA=unknown
 RUN CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=${GIT_SHA}" -o /out/api ./cmd/api
 
-FROM alpine:3.24@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN adduser -D -u 10001 app
 # Create the upload directory in the image, owned by the runtime user, BEFORE
 # dropping privileges.
